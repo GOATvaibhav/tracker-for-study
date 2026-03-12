@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Progress Tracker</title>
+    <link rel="stylesheet" href="tracker.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-chart-line"></i> Study Tracker</h1>
+        
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="e.g., GATE Digital Logic - 2 hours">
+            <input type="date" id="dueDate">
+            <button id="addBtn"><i class="fas fa-plus"></i> Add Challenge</button>
+        </div>
+        
+        <div class="progress-section">
+            <h3>Progress: <span id="progressPercent">0%</span></h3>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="stats">0 of 0 completed</p>
+        </div>
+        
+        <ul id="taskList"></ul>
+        
+        <button id="clearAll" class="clear-btn"><i class="fas fa-trash"></i> Clear All</button>
+    </div>
+
+    <!-- Task Progress Modal -->
+    <div id="progressModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTaskTitle"></h2>
+            <div class="modal-progress">
+                <label>Current Progress:</label>
+                <div class="progress-inputs">
+                    <input type="number" id="currentProgress" placeholder="0" min="0">
+                    <span>/</span>
+                    <input type="number" id="totalProgress" placeholder="Total" min="1">
+                </div>
+            </div>
+            <div class="task-progress-bar">
+                <div id="taskProgressFill" class="progress-fill"></div>
+            </div>
+            <p id="taskProgressPercent" style="text-align: center; font-weight: bold;">0%</p>
+            <button id="saveProgressBtn" class="save-btn"><i class="fas fa-save"></i> Save Progress</button>
+        </div>
+    </div>
+    
+    <script src="tracker.js"></script>
+</body>
+</html>
